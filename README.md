@@ -1,6 +1,6 @@
 # Consumo de API REST em Python
 
-![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) [![testes](https://github.com/ARGENTUM21/consumo-api-rest-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/consumo-api-rest-python/actions/workflows/testes.yml)
 
 Script que busca a cotação USD/BRL numa API pública
 ([AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas), sem chave),
