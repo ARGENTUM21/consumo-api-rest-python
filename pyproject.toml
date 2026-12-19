@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "consumo-api-rest-python"
+version = "1.1.0"
+description = "Cotação USD/BRL via AwesomeAPI com retry, CSV/SQLite e histórico"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["requests>=2.31"]
+
+[project.scripts]
+cotacao = "cotacao:main"
+
+[tool.setuptools]
+py-modules = ["cotacao"]
