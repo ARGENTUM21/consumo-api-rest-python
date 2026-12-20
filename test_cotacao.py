@@ -10,9 +10,8 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-import requests
-
 import cotacao as modulo
+import requests
 from cotacao import (
     ErroCotacao,
     buscar_cotacao,

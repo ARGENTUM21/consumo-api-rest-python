@@ -20,7 +20,7 @@ import re
 import sqlite3
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
@@ -113,7 +113,7 @@ def buscar_cotacao(
             "maxima": float(item["high"]),
             "minima": float(item["low"]),
             "variacao_pct": float(item["pctChange"]),
-            "coletado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "coletado_em": datetime.now(UTC).isoformat(timespec="seconds"),
         }
     except (ValueError, KeyError, TypeError) as exc:
         raise ErroCotacao(f"Resposta inesperada da API: {exc}") from exc
