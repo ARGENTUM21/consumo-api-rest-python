@@ -14,5 +14,5 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements.txt pytest ruff
-      - run: ruff check --select F,I .
+      - run: ruff check --select F,I,B,UP .
       - run: pytest -q
