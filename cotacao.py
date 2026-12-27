@@ -25,7 +25,6 @@ from pathlib import Path
 
 import requests
 
-
 API_URL = "https://economia.awesomeapi.com.br/json/last/{par}"
 TIMEOUT = 10
 
