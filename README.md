@@ -84,6 +84,42 @@ Combinando `--historico N --json`, o histórico sai como lista JSON.
 6. Persiste em CSV (com cabeçalho só na primeira vez) e em SQLite, e sabe
    reler o histórico do SQLite (`ler_historico`) sem chamar a API.
 
+## API REST (FastAPI)
+
+Além de consumir API, o projeto também **expõe** uma: CRUD de itens com
+autenticação JWT, reaproveitando o `buscar_cotacao` no endpoint
+`/cotacao`. Banco via SQLAlchemy: Postgres pela variável `DATABASE_URL`
+(produção/Docker) e SQLite como fallback local/testes.
+
+```bash
+pip install -r requirements-api.txt
+uvicorn api.main:app --reload   # docs interativas em http://localhost:8000/docs
+```
+
+Ou tudo de uma vez (API + Postgres, com healthcheck):
+
+```bash
+JWT_SECRET=um-segredo-longo docker compose up --build
+```
+
+| Método | Rota | Descrição |
+|---|---|---|
+| `GET` | `/health` | saúde do serviço (público) |
+| `POST` | `/auth/register` | cadastra usuário (`email`/`senha`) |
+| `POST` | `/auth/login` | devolve o JWT (`access_token`) |
+| `GET`/`POST` | `/itens` | lista/cria itens do usuário logado |
+| `GET`/`PUT`/`DELETE` | `/itens/{id}` | lê/atualiza/remove (item de outro dono → 404) |
+| `GET` | `/cotacao?par=USD-BRL` | cotação via `cotacao.buscar_cotacao` (erro → 502) |
+
+Rotas de itens/cotação exigem `Authorization: Bearer <token>`. Senhas são
+guardadas com PBKDF2-HMAC (biblioteca padrão); defina `JWT_SECRET` fora
+do ambiente de desenvolvimento. Testes da API (TestClient + SQLite em
+memória, cotação mockada por injeção de dependência):
+
+```bash
+python -m pytest api/ -v
+```
+
 ## Testes
 
 ```bash
@@ -104,7 +140,12 @@ par inválido).
 consumo-api-rest-python/
 ├── cotacao.py                  # CLI + buscar_cotacao/salvar_*/ler_historico
 ├── test_cotacao.py             # 18 testes (unittest, sem rede)
+├── api/main.py                 # FastAPI: CRUD itens + JWT + /cotacao
+├── api/test_api.py             # 8 testes (pytest + TestClient)
 ├── requirements.txt            # requests>=2.31
+├── requirements-api.txt        # fastapi/uvicorn/sqlalchemy/PyJWT/psycopg
+├── Dockerfile                  # imagem da API (usuário não-root, healthcheck)
+├── docker-compose.yml          # api + postgres:16 (volume + healthcheck)
 ├── pyproject.toml              # pacote v1.1.0, comando `cotacao`
 ├── LICENSE                     # MIT
 └── README.md
@@ -115,7 +156,8 @@ Instalando o pacote (`pip install .`), o mesmo script vira o comando
 
 ## Stack
 
-Python · requests · SQLite (biblioteca padrão)
+Python · requests · SQLite (biblioteca padrão) · FastAPI · SQLAlchemy ·
+PostgreSQL · JWT (PyJWT) · Docker
 
 ## Licença
 
