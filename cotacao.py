@@ -20,12 +20,12 @@ import re
 import sqlite3
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
 
-UTC = timezone.utc
+
 API_URL = "https://economia.awesomeapi.com.br/json/last/{par}"
 TIMEOUT = 10
 
