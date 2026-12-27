@@ -2,7 +2,7 @@
 
 ![Consumo de API REST](docs/capa.svg)
 
-![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) [![testes](https://github.com/ARGENTUM21/consumo-api-rest-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/consumo-api-rest-python/actions/workflows/testes.yml) ![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green) ![testes](https://img.shields.io/badge/testes-18%20testes-brightgreen)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) [![testes](https://github.com/ARGENTUM21/consumo-api-rest-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/consumo-api-rest-python/actions/workflows/testes.yml) ![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green) ![testes](https://img.shields.io/badge/testes-26%20testes-brightgreen)
 
 Script que busca a cotação USD/BRL numa API pública
 ([AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas), sem chave),
@@ -123,10 +123,11 @@ python -m pytest api/ -v
 ## Testes
 
 ```bash
-python -m unittest -v
+pip install -r requirements.txt -r requirements-api.txt
+python -m pytest -q
 ```
 
-São **18 testes**, todos sem rede: usam uma sessão falsa (a espera do
+São **26 testes** (18 do script + 8 da API), todos sem rede: usam uma sessão falsa (a espera do
 retry também é injetada, então nenhum teste dorme de verdade). Cobrem
 resposta ok, erro de rede, erro HTTP, resposta inválida, retry que
 depois funciona (rede e 5xx), retry que esgota as tentativas, 4xx sem
