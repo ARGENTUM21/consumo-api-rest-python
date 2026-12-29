@@ -93,6 +93,7 @@ autenticação JWT, reaproveitando o `buscar_cotacao` no endpoint
 
 ```bash
 pip install -r requirements-api.txt
+export JWT_SECRET="troque-por-um-segredo-forte"
 uvicorn api.main:app --reload   # docs interativas em http://localhost:8000/docs
 ```
 
@@ -112,8 +113,8 @@ JWT_SECRET=um-segredo-longo docker compose up --build
 | `GET` | `/cotacao?par=USD-BRL` | cotação via `cotacao.buscar_cotacao` (erro → 502) |
 
 Rotas de itens/cotação exigem `Authorization: Bearer <token>`. Senhas são
-guardadas com PBKDF2-HMAC (biblioteca padrão); defina `JWT_SECRET` fora
-do ambiente de desenvolvimento. Testes da API (TestClient + SQLite em
+guardadas com PBKDF2-HMAC (biblioteca padrão); a API recusa subir sem `JWT_SECRET`
+definido no ambiente. Testes da API (TestClient + SQLite em
 memória, cotação mockada por injeção de dependência):
 
 ```bash

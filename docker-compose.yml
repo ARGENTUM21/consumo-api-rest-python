@@ -5,7 +5,7 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: postgresql+psycopg://app:app@postgres:5432/app
-      JWT_SECRET: ${JWT_SECRET:-dev-only-troque-em-producao-0123456789}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no ambiente ou em .env}
     depends_on:
       postgres:
         condition: service_healthy

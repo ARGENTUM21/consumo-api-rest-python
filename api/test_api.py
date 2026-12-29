@@ -3,6 +3,10 @@
 Rodar: ``python -m pytest api/ -v``
 """
 
+import os
+
+os.environ.setdefault("JWT_SECRET", "segredo-ficticio-de-teste")
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine

@@ -28,7 +28,12 @@ DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./api.db")
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
 
-JWT_SECRET = os.getenv("JWT_SECRET", "dev-only-troque-em-producao-0123456789")
+JWT_SECRET = os.environ.get("JWT_SECRET")
+if not JWT_SECRET:
+    raise RuntimeError(
+        "Defina a variável de ambiente JWT_SECRET (segredo forte e único) "
+        "antes de subir a API."
+    )
 JWT_EXPIRA_MIN = 60
 
 engine = create_engine(
